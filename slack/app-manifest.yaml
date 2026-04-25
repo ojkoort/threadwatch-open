@@ -1,0 +1,41 @@
+# ThreadWatch MVP Slack App Manifest (THR-5)
+# Import this YAML into: https://api.slack.com/apps
+
+display_information:
+  name: ThreadWatch
+  description: Tracks unanswered questions, nudges teammates, and automates onboarding DMs.
+  background_color: "#0A7A6A"
+
+features:
+  bot_user:
+    display_name: ThreadWatch
+    always_online: false
+
+oauth_config:
+  redirect_urls:
+    - http://localhost:3000/slack/oauth/callback
+    # Replace with production callback URL before deploying
+    # - https://your-domain.com/slack/oauth/callback
+  scopes:
+    bot:
+      - channels:read
+      - channels:history
+      - chat:write
+      - groups:read
+      - im:write
+      - reactions:read
+      - users:read
+      - users:read.email
+
+settings:
+  event_subscriptions:
+    request_url: https://your-domain.com/slack/events
+    bot_events:
+      - message.channels
+      - message.im
+      - reaction_added
+      - member_joined_channel
+      - team_join
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
